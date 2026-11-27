@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Puppets of Math · postacie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+[hidden]{display:none!important}body{margin:0}img{max-width:100%}
+/* Layout: ciemna „kartoteka” jak z bunkra — nagłówek, sekcje, karty z obrazem na całą szerokość; jeden złoty akcent (kolor gry) */
+:root{
+  --bg:#0b0b0a; --panel:#13120f; --line:#2a2620; --fg:#e3d8bf; --muted:#8f897c; --gold:#f0c06a; --cyan:#5ad8e8;
+  --f-disp:"Oswald","Arial Narrow",Arial,sans-serif; --f-text:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 var(--f-text)}
+.w{max-width:1320px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:10px;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.eyebrow{font:500 12px var(--f-text);letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{margin:0;font:600 clamp(30px,6vw,56px)/1 var(--f-disp);letter-spacing:.14em;color:var(--gold);text-wrap:balance}
+.lead{max-width:66ch;color:var(--muted);margin:0}
+h2{font:500 clamp(17px,2.2vw,21px) var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);margin:40px 0 14px;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 span{font:400 12px var(--f-text);letter-spacing:.08em;color:var(--muted);text-transform:none}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.c button{all:unset;cursor:zoom-in;display:block}
+.c button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.c img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1b1a16}
+.c img.kw{aspect-ratio:1/1}
+.t{padding:12px 14px 14px;display:grid;gap:4px}
+.n{font:500 17px var(--f-disp);letter-spacing:.05em;color:var(--fg)}
+.d{color:var(--muted);font-size:13px}
+.tag{justify-self:start;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 40%,transparent);border-radius:20px;padding:1px 9px}
+footer{margin-top:48px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+#lb img{max-width:100%;max-height:84vh;border-radius:8px}
+#lb p{margin:0;color:var(--fg);font:500 16px var(--f-disp);letter-spacing:.06em;text-align:center}
+@media (prefers-reduced-motion:no-preference){.c img{transition:filter .2s}.c button:hover img{filter:brightness(1.12)}}
+</style>
+
+</head><body><div class="w">
+<header>
+  <div class="eyebrow">Gra matematyczna · Rozdział I „Enklawa”</div>
+  <h1>PUPPETS OF MATH</h1>
+  <p class="lead">Postacie, obcy i miejsca z gry. Każda karta pokazuje postać z przodu, z boku i z bliska — to wzorce, z których powstają filmy i modele do gry. Kliknij obrazek, żeby go powiększyć.</p>
+</header>
+<main id="m"></main>
+<footer>Obrazy wygenerowane w Google Flow na potrzeby gry. Wszystkie postacie są fikcyjne.</footer>
+</div>
+<div id="lb" hidden><img alt=""><p></p></div>
+
+<script>
+const S=[
+ ['Rodzina i enklawa','ludzie z bunkra i z miasta',[
+  ['lena','Lena, 19 lat','Główna bohaterka. Starsza siostra — po śmierci dziadków to ona opiekuje się Hanią.'],
+  ['hania','Hania, 13 lat','Młodsza siostra. Żywa, marudna, odważniejsza, niż się wydaje.'],
+  ['jan','Dziadek Jan','Były wojskowy. Wyciągnął dziewczyny z gruzów i doprowadził do bunkra.'],
+  ['elzbieta','Babcia Elżbieta','Była pielęgniarka. Ciepła i spokojna — trzyma dom w bunkrze.'],
+  ['franciszek','Franciszek','Przyjaciel rodziny. Przynosi wieści z powierzchni — i te najgorsze.'],
+  ['zosia','Zosia, 6 lat','Chora córka Franciszka. Dla niej Lena wyrusza po lek.'],
+  ['rafal','Rafał','Profesor elektroniki. Bada przedmioty obcych i ulepsza nimi bunkier.'],
+  ['bogdan','Bogdan','Strażnik śluzy. Wizjer, kod, trzy próby.'],
+  ['bogdan_z_bronia','Bogdan na warcie','Ten sam strażnik — z karabinkiem, gdy przy wejściu robi się niebezpiecznie.'],
+  ['teresa','Pani Teresa','Wydaje racje. Nieufna — i chyba coś ukrywa.'],
+  ['mietek','Stary Mietek','Handlarz z powierzchni. Wszystko ma cenę — w litrach wody.']]],
+ ['Lena — ubiór','w grze Lena wygląda tak, jak się ubierze',[
+  ['lena_oporzadzenie','Lena na nocną wyprawę','Czołówka, kurtka przeciwdeszczowa, rękawice taktyczne, buty wojskowe.'],
+  ['lena_ochraniacze_ostrze','Lena z ostrzem obcych','Nakolanniki, nałokietniki i ostrze na przedramieniu — dłoń zostaje wolna.'],
+  ['lena_stroj_obcych','Strój z materiałów obcych','Uszyty ręcznie z tkaniny obcych, którą tnie tylko ich nóż laserowy.'],
+  ['lena_stroj_obcych_helm','Strój obcych z hełmem','Ta sama Lena — z hełmem z odłamka hełmu obcego żołnierza.']]],
+ ['Obcy','zbiorowy umysł i ci, którzy są poza nim',[
+  ['obcy_robotnik','Robotnica','Patroluje ulice. Całkowicie podłączona do zbiorowego umysłu.'],
+  ['obcy_zolnierz','Żołnierz','Ogromny. Patroluje z góry — zjawia się, gdy ktoś strzela. Z nim nie da się walczyć.'],
+  ['obcy_naukowiec','Naukowiec','Chudy, z ogromną czaszką. Bada ludzi na statku.'],
+  ['obcy_dowodca','Dowódca','Niepodłączony do zbiorowego umysłu — dlatego bez cyjanowego światła.']]],
+ ['Przedmioty, statki i wraki','',[
+  ['ostrze_obcych','Ostrze obcych','Karwasz z ostrzem na przedramię. Chroni przed robotnicami.'],
+  ['statek_patrol','Statek patrolowy','Przelatuje nad dachami ze snopem światła. Sekunda w świetle — i po tobie.'],
+  ['statek_rozbity','Rozbity statek obcych','Wbity w asfalt na skraju miasta.'],
+  ['samolot_wrak','Wrak samolotu','Spadł na miasto w dniu inwazji.']]],
+ ['Miasto','tak ma wyglądać powierzchnia',[
+  ['miasto_ulica_noc','Ulica nocą','Bloki, kamienice, sklep spożywczy — i patrol na niebie.'],
+  ['miasto_izometria','Skrzyżowanie z góry','Widok jak z kamery gry.'],
+  ['miasto_z_gory','Miasto z lotu ptaka','Cała dzielnica — parki, place, wraki.',1]]]
+];
+const m=document.getElementById('m'),lb=document.getElementById('lb');
+S.forEach(([t,sub,items])=>{const h=document.createElement('h2');h.innerHTML=t+(sub?` <span>${sub}</span>`:'');m.append(h);
+  const g=document.createElement('div');g.className='g';m.append(g);
+  items.forEach(([id,n,d,kw])=>{const c=document.createElement('article');c.className='c';
+    c.innerHTML=`<button type="button" aria-label="Powiększ: ${n}"><img src="img/${id}.jpg" alt="${n}" loading="lazy"${kw?' class="kw"':''}></button><div class="t">${id.startsWith('obcy')?'<span class="tag">obcy</span>':''}<div class="n">${n}</div><div class="d">${d}</div></div>`;
+    c.querySelector('button').onclick=()=>{lb.querySelector('img').src=`img/${id}.jpg`;lb.querySelector('p').textContent=n;lb.hidden=false};g.append(c)})});
+lb.onclick=()=>{lb.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+</script>
+
+</body></html>
